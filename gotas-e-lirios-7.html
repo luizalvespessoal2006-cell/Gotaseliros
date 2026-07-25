@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gotas & Lírios Confeitaria — Doces artesanais em Lagoa Santa, MG</title>
+<meta name="description" content="Confeitaria artesanal em Lagoa Santa - MG. Bolos e doces feitos à mão, com ingredientes selecionados e atendimento personalizado. Fale conosco pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FBF4EA;
+    --champagne: #EFE0C9;
+    --nude: #E7CBB3;
+    --gold: #A9824F;
+    --gold-soft: #C9A468;
+    --ink: #3B342B;
+    --ink-soft: #6B6053;
+    --white-warm: #FFFCF7;
+    --line: rgba(169,130,79,0.28);
+    --shadow: 0 30px 60px -30px rgba(59,52,43,0.25);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    font-weight:400;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    color:var(--ink);
+    letter-spacing:0.01em;
+  }
+  a{text-decoration:none;color:inherit;}
+  img{display:block;max-width:100%;}
+  .eyebrow{
+    font-family:'Manrope',sans-serif;
+    font-size:12px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  ::selection{background:var(--nude); color:var(--ink);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:4px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:22px 0;
+    background:rgba(251,244,234,0.75);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s ease, background .4s ease, padding .4s ease;
+  }
+  header.scrolled{
+    border-bottom-color:var(--line);
+    padding:14px 0;
+  }
+  header .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .logo{
+    font-family:'Cormorant Garamond', serif;
+    font-size:22px;
+    letter-spacing:0.06em;
+  }
+  .logo em{font-style:normal; color:var(--gold);}
+  .logo small{
+    display:block;
+    font-family:'Manrope',sans-serif;
+    font-size:9px;
+    letter-spacing:0.38em;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin-top:2px;
+  }
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:600; letter-spacing:0.02em;
+    padding:12px 22px;
+    border:1px solid var(--gold);
+    border-radius:999px;
+    transition:background .35s ease, color .35s ease, transform .35s ease;
+  }
+  .nav-cta:hover{background:var(--ink); color:var(--white-warm); border-color:var(--ink); transform:translateY(-1px);}
+
+  /* ---------- buttons ---------- */
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--ink);
+    color:var(--white-warm);
+    padding:19px 38px;
+    border-radius:999px;
+    font-size:15px; font-weight:600;
+    letter-spacing:0.02em;
+    position:relative;
+    overflow:hidden;
+    transition:transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease;
+    box-shadow:0 18px 40px -18px rgba(59,52,43,0.55);
+  }
+  .btn-primary::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.16), transparent);
+    transform:translateX(-120%);
+    transition:transform .8s ease;
+  }
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 24px 48px -16px rgba(59,52,43,0.6);}
+  .btn-primary:hover::after{transform:translateX(120%);}
+  .btn-ghost{
+    display:inline-flex; align-items:center; gap:10px;
+    border:1px solid var(--gold);
+    color:var(--ink);
+    padding:17px 34px;
+    border-radius:999px;
+    font-size:15px; font-weight:600;
+    transition:all .4s ease;
+  }
+  .btn-ghost:hover{background:var(--gold); border-color:var(--gold); color:var(--white-warm);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:150px 0 90px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 0.92fr;
+    gap:64px;
+    align-items:center;
+  }
+  .hero-copy .eyebrow{margin-bottom:22px; display:flex; align-items:center; gap:12px;}
+  .hero-copy .eyebrow::before{content:""; width:34px; height:1px; background:var(--gold);}
+  .hero h1{
+    font-size:clamp(40px, 5.4vw, 66px);
+    line-height:1.14;
+    margin-bottom:26px;
+    max-width:600px;
+    text-wrap:balance;
+    letter-spacing:0;
+  }
+  .hero h1 .accent{
+    color:var(--gold);
+    font-weight:500;
+  }
+  .hero p.sub{
+    font-size:17px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    max-width:460px;
+    margin-bottom:38px;
+  }
+  .hero-cta-row{display:flex; align-items:center; gap:24px; flex-wrap:wrap;}
+  .hero-note{font-size:13px; color:var(--ink-soft); display:flex; align-items:center; gap:8px;}
+  .hero-note .dot{width:6px; height:6px; border-radius:50%; background:var(--gold);}
+
+  .hero-visual{position:relative;}
+  .hero-frame{
+    position:relative;
+    border-radius:6px;
+    overflow:hidden;
+    aspect-ratio:4/5;
+    box-shadow:var(--shadow);
+    background:
+      radial-gradient(120% 90% at 15% 0%, rgba(255,255,255,0.65), transparent 55%),
+      linear-gradient(155deg, var(--champagne) 0%, var(--nude) 55%, var(--cream) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .hero-frame::before{
+    content:"";
+    position:absolute; inset:14px;
+    border:1px solid rgba(169,130,79,0.4);
+    border-radius:3px;
+    pointer-events:none;
+  }
+  .hero-mark{
+    position:relative;
+    width:42%;
+    max-width:150px;
+  }
+  .hero-mark svg{width:100%; height:auto; overflow:visible;}
+  .hero-mark path, .hero-mark ellipse, .hero-mark circle{
+    stroke-dasharray:400;
+    stroke-dashoffset:400;
+    animation:draw 2.4s ease forwards 0.4s;
+  }
+  .hero-caption{
+    position:absolute;
+    bottom:34px; left:0; right:0;
+    text-align:center;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:15px;
+    color:var(--ink-soft);
+    letter-spacing:0.02em;
+  }
+  .hero-ring{
+    position:absolute;
+    width:150px; height:150px;
+    border:1px solid var(--gold-soft);
+    border-radius:50%;
+    top:-40px; right:-40px;
+    opacity:0.55;
+  }
+  .hero-corner{
+    position:absolute;
+    bottom:-30px; left:-30px;
+    width:90px; height:90px;
+    border-left:1px solid var(--gold-soft);
+    border-bottom:1px solid var(--gold-soft);
+    opacity:0.6;
+  }
+  @keyframes draw{ to{stroke-dashoffset:0;} }
+
+  /* section shared */
+  section{padding:130px 0; position:relative;}
+  .section-head{max-width:640px; margin:0 auto 72px; text-align:center;}
+  .section-head .eyebrow{justify-content:center; display:flex; gap:12px; align-items:center; margin-bottom:20px;}
+  .section-head .eyebrow::before, .section-head .eyebrow::after{content:""; width:28px; height:1px; background:var(--gold);}
+  .section-head h2{font-size:clamp(30px, 3.6vw, 44px); line-height:1.15;}
+  .section-head p{color:var(--ink-soft); margin-top:18px; font-size:16px; line-height:1.7;}
+
+  .divider{
+    width:1px; height:64px;
+    background:linear-gradient(var(--gold), transparent);
+    margin:0 auto;
+  }
+
+  /* ---------- por que escolher ---------- */
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .why-card{
+    background:var(--white-warm);
+    padding:48px 34px;
+    text-align:center;
+    transition:background .4s ease, transform .4s ease;
+  }
+  .why-card:hover{background:var(--champagne); transform:translateY(-4px);}
+  .why-icon{width:46px; height:46px; margin:0 auto 26px; color:var(--gold);}
+  .why-card h3{font-size:21px; margin-bottom:12px; font-weight:500;}
+  .why-card p{font-size:14px; color:var(--ink-soft); line-height:1.65;}
+
+  /* ---------- galeria ---------- */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:22px;
+  }
+  .gallery figure{
+    position:relative;
+    border-radius:5px;
+    overflow:hidden;
+    aspect-ratio:4/5;
+    box-shadow:0 20px 40px -22px rgba(59,52,43,0.35);
+  }
+  .gallery figure img{
+    width:100%; height:100%; object-fit:cover;
+    filter:saturate(0.94) brightness(1.02) contrast(0.98);
+    transition:transform 1.2s cubic-bezier(.2,.7,.2,1);
+  }
+  .gallery figure:hover img{transform:scale(1.06);}
+  .gallery figure::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(59,52,43,0) 60%, rgba(59,52,43,0.42) 100%);
+  }
+  .gallery figcaption{
+    position:absolute;
+    bottom:16px; left:18px; right:18px;
+    z-index:2;
+    color:var(--white-warm);
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:17px;
+    letter-spacing:0.01em;
+  }
+
+  /* ---------- inline cta strip ---------- */
+  .cta-strip{
+    text-align:center;
+    margin-top:56px;
+  }
+
+  /* ---------- selo / assinatura ---------- */
+  .signature-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:56px;
+    flex-wrap:wrap;
+  }
+  .signature-item{
+    text-align:center;
+    max-width:190px;
+  }
+  .signature-item svg{width:40px; height:40px; margin:0 auto 18px; color:var(--gold);}
+  .signature-item h4{
+    font-family:'Cormorant Garamond',serif;
+    font-size:18px;
+    margin-bottom:8px;
+    font-weight:500;
+  }
+  .signature-item p{font-size:13px; color:var(--ink-soft); line-height:1.6;}
+  .signature-divider{width:1px; height:64px; background:var(--line);}
+  @media (max-width:760px){
+    .signature-divider{display:none;}
+    .signature-row{gap:40px;}
+  }
+
+  /* ---------- como funciona ---------- */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    position:relative;
+  }
+  .steps::before{
+    content:"";
+    position:absolute;
+    top:23px; left:12.5%; right:12.5%;
+    height:1px;
+    background:var(--line);
+  }
+  .step{text-align:center; padding:0 20px; position:relative;}
+  .step-mark{
+    width:46px; height:46px;
+    border-radius:50%;
+    background:var(--cream);
+    border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 28px;
+    position:relative; z-index:2;
+    font-family:'Cormorant Garamond',serif;
+    font-size:18px;
+    color:var(--gold);
+  }
+  .step h3{font-size:19px; margin-bottom:10px; font-weight:500;}
+  .step p{font-size:14px; color:var(--ink-soft); line-height:1.65;}
+
+  /* ---------- depoimentos ---------- */
+  .testi-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .testi-card{
+    background:var(--white-warm);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:44px 36px;
+    transition:transform .4s ease, box-shadow .4s ease;
+  }
+  .testi-card:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
+  .testi-quote{font-family:'Cormorant Garamond',serif; font-size:44px; color:var(--gold-soft); line-height:0; display:block; margin-bottom:14px;}
+  .testi-card p.text{font-size:15px; line-height:1.75; color:var(--ink); margin-bottom:26px; font-style:italic;}
+  .testi-foot{display:flex; align-items:center; gap:12px;}
+  .testi-avatar{
+    width:38px; height:38px; border-radius:50%;
+    background:var(--champagne);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cormorant Garamond',serif; color:var(--gold); font-size:16px;
+  }
+  .testi-name{font-size:14px; font-weight:600;}
+  .testi-role{font-size:12px; color:var(--ink-soft);}
+
+  /* ---------- faq ---------- */
+  .faq-list{max-width:760px; margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:24px;
+    padding:28px 4px;
+    background:none; border:none;
+    text-align:left;
+    font-family:'Cormorant Garamond',serif;
+    font-size:21px;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .faq-plus{
+    flex:none; width:22px; height:22px; position:relative;
+  }
+  .faq-plus::before, .faq-plus::after{
+    content:""; position:absolute; background:var(--gold);
+    transition:transform .4s ease;
+  }
+  .faq-plus::before{width:100%; height:1px; top:50%; left:0; transform:translateY(-50%);}
+  .faq-plus::after{height:100%; width:1px; left:50%; top:0; transform:translateX(-50%);}
+  .faq-item.open .faq-plus::after{transform:translateX(-50%) rotate(90deg); opacity:0;}
+  .faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .5s ease;
+  }
+  .faq-a p{padding:0 4px 28px; font-size:15px; color:var(--ink-soft); line-height:1.75; max-width:600px;}
+
+  /* ---------- final cta ---------- */
+  .final-cta{
+    background:linear-gradient(180deg, var(--champagne), var(--nude));
+    position:relative;
+    overflow:hidden;
+  }
+  .final-cta::before{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(60% 60% at 50% 0%, rgba(255,255,255,0.5), transparent 70%);
+  }
+  .final-inner{position:relative; text-align:center; max-width:640px; margin:0 auto;}
+  .final-inner .eyebrow{display:flex; justify-content:center; gap:12px; margin-bottom:22px;}
+  .final-inner .eyebrow::before, .final-inner .eyebrow::after{content:""; width:28px; height:1px; background:var(--gold);}
+  .final-inner h2{font-size:clamp(32px,4.4vw,52px); line-height:1.14; margin-bottom:22px;}
+  .final-inner p{font-size:17px; color:var(--ink-soft); line-height:1.75; margin-bottom:42px;}
+
+  /* ---------- footer ---------- */
+  footer{padding:70px 0 40px; border-top:1px solid var(--line);}
+  .foot-grid{
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:32px;
+    margin-bottom:50px;
+  }
+  .foot-brand .logo{font-size:26px; margin-bottom:10px;}
+  .foot-brand p{font-size:13px; color:var(--ink-soft); max-width:280px; line-height:1.65;}
+  .foot-links{display:flex; gap:64px; flex-wrap:wrap;}
+  .foot-col h4{
+    font-size:11px; letter-spacing:0.24em; text-transform:uppercase;
+    color:var(--gold); font-weight:600; margin-bottom:16px;
+  }
+  .foot-col a, .foot-col span{
+    display:block; font-size:14px; color:var(--ink-soft); margin-bottom:10px;
+    transition:color .3s ease;
+  }
+  .foot-col a:hover{color:var(--gold);}
+  .foot-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    padding-top:30px; border-top:1px solid var(--line);
+    font-size:12px; color:var(--ink-soft);
+  }
+
+  /* ---------- floating whatsapp ---------- */
+  .float-wa{
+    position:fixed; bottom:26px; right:26px; z-index:200;
+    width:58px; height:58px; border-radius:50%;
+    background:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 16px 36px -12px rgba(59,52,43,0.6);
+    transition:transform .35s ease;
+  }
+  .float-wa:hover{transform:scale(1.08) translateY(-2px);}
+  .float-wa svg{width:26px; height:26px; fill:var(--white-warm);}
+  .float-wa::before{
+    content:"";
+    position:absolute; inset:-6px; border-radius:50%;
+    border:1px solid var(--gold-soft);
+    animation:pulse 2.6s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{transform:scale(0.9); opacity:0.7;}
+    100%{transform:scale(1.35); opacity:0;}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr; gap:56px;}
+    .hero{padding-top:130px;}
+    .hero-copy p.sub{max-width:none;}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(2,1fr); row-gap:56px;}
+    .steps::before{display:none;}
+    .testi-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 22px;}
+    section{padding:90px 0;}
+    .nav-cta span{display:none;}
+    .hero-cta-row{flex-direction:column; align-items:flex-start;}
+    .why-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr; gap:44px;}
+    .foot-links{gap:36px;}
+    .foot-grid{align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <a href="#top" class="logo">GOTAS <em>&</em> LÍRIOS<small>CONFEITARIA ARTESANAL</small></a>
+    <a href="https://wa.me/5531999570188?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20enviar%20o%20card%C3%A1pio%20e%20as%20op%C3%A7%C3%B5es%20dispon%C3%ADveis%3F"
+       class="nav-cta" target="_blank" rel="noopener">
+       <span>Falar no WhatsApp</span> 💬
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">LAGOA SANTA · MG</div>
+        <h1>Doces que parecem <span class="accent">flores</span>, feitos para encantar.</h1>
+        <p class="sub">Cada encomenda da Gotas & Lírios nasce de um processo lento e cuidadoso — ingredientes selecionados, técnica artesanal e um olhar atento a cada detalhe, para que o seu momento especial tenha o sabor que merece.</p>
+        <div class="hero-cta-row">
+          <a href="https://wa.me/5531999570188?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20enviar%20o%20card%C3%A1pio%20e%20as%20op%C3%A7%C3%B5es%20dispon%C3%ADveis%3F"
+             class="btn-primary" target="_blank" rel="noopener">
+             💬 Quero fazer meu pedido
+          </a>
+          <div class="hero-note"><span class="dot"></span> Atendimento personalizado via WhatsApp</div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-ring"></div>
+        <div class="hero-frame">
+          <div class="hero-mark">
+            <svg viewBox="0 0 160 200" fill="none">
+              <path d="M80 190 C77 150 74 120 80 75" stroke="#A9824F" stroke-width="1"/>
+              <path d="M80 75 C50 60 30 35 22 15" stroke="#A9824F" stroke-width="1"/>
+              <path d="M80 75 C60 55 50 30 46 8" stroke="#A9824F" stroke-width="1"/>
+              <path d="M80 75 C100 55 110 30 114 8" stroke="#A9824F" stroke-width="1"/>
+              <path d="M80 75 C110 60 130 35 138 15" stroke="#A9824F" stroke-width="1"/>
+              <path d="M80 75 C82 45 80 22 80 2" stroke="#A9824F" stroke-width="1"/>
+              <ellipse cx="80" cy="72" rx="6" ry="6" stroke="#A9824F" stroke-width="1"/>
+              <path d="M80 140 C60 145 45 155 35 168" stroke="#A9824F" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="hero-caption">gota a gota, com carinho</div>
+        </div>
+        <div class="hero-corner"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUE ESCOLHER -->
+  <section id="diferenciais">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">NOSSOS DIFERENCIAIS</div>
+        <h2>Por que escolher a Gotas & Lírios</h2>
+        <p>Não fazemos doces em série. Cada criação carrega tempo, técnica e atenção — do primeiro contato até a última gota de calda.</p>
+      </div>
+
+      <div class="why-grid reveal">
+        <div class="why-card">
+          <svg class="why-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M24 6c6 6 10 12 10 18a10 10 0 0 1-20 0c0-6 4-12 10-18Z"/><path d="M24 30v12"/></svg>
+          <h3>Ingredientes selecionados</h3>
+          <p>Escolhemos cada insumo com critério, priorizando qualidade e frescor em todas as etapas da produção.</p>
+        </div>
+        <div class="why-card">
+          <svg class="why-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M12 30c4-14 20-14 24 0"/><circle cx="24" cy="18" r="7"/></svg>
+          <h3>Atendimento personalizado</h3>
+          <p>Conversamos com você para entender o momento, o gosto e os detalhes que tornam seu pedido único.</p>
+        </div>
+        <div class="why-card">
+          <svg class="why-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M24 8v8M24 32v8M8 24h8M32 24h8"/><circle cx="24" cy="24" r="6"/></svg>
+          <h3>Produção artesanal</h3>
+          <p>Tudo é feito à mão, em pequenos lotes, respeitando o tempo necessário para um acabamento impecável.</p>
+        </div>
+        <div class="why-card">
+          <svg class="why-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M24 10c8 0 14 6 14 12 0 10-14 16-14 16S10 32 10 22c0-6 6-12 14-12Z"/></svg>
+          <h3>Carinho em cada detalhe</h3>
+          <p>Da textura ao acabamento final, cuidamos de cada camada como se fosse para a nossa própria celebração.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria" style="background:var(--white-warm);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">GALERIA</div>
+        <h2>Um gostinho do que fazemos</h2>
+        <p>Bolos, brownies, cookies e docinhos — cada um preparado à mão, sem pressa, do jeito que temos orgulho de servir.</p>
+      </div>
+
+      <div class="gallery reveal">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1733590111196-27d323059821?auto=format&fit=crop&w=700&q=80" alt="Bolo tradicional de chocolate com morango">
+          <figcaption>Bolos</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1636743715220-d8f8dd900b87?auto=format&fit=crop&w=700&q=80" alt="Brownies de chocolate">
+          <figcaption>Brownies</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1743623173733-d83928a33c07?auto=format&fit=crop&w=700&q=80" alt="Cookies artesanais">
+          <figcaption>Cookies</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=700&q=80" alt="Docinhos: brigadeiro, beijinho e cajuzinho">
+          <figcaption>Brigadeiro, beijinho & cajuzinho</figcaption>
+        </figure>
+      </div>
+
+      <p class="reveal" style="text-align:center; font-size:13px; color:var(--ink-soft); margin-top:22px; letter-spacing:0.02em;">
+        E muito mais — bolos, doces e sobremesas para toda ocasião, dentre outros.
+      </p>
+
+      <div class="cta-strip reveal">
+        <a href="https://wa.me/5531999570188?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20enviar%20o%20card%C3%A1pio%20e%20as%20op%C3%A7%C3%B5es%20dispon%C3%ADveis%3F"
+           class="btn-ghost" target="_blank" rel="noopener">
+           🍰 Conversar agora pelo WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMESSA DA MARCA -->
+  <section id="promessa" style="background:var(--white-warm);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">NOSSA PROMESSA</div>
+        <h2>O padrão por trás de cada encomenda</h2>
+        <p>Não medimos qualidade pela aparência de uma foto, mas pelo que você sente ao provar. É esse padrão que garantimos em cada pedido.</p>
+      </div>
+
+      <div class="signature-row reveal">
+        <div class="signature-item">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 5"/></svg>
+          <h4>Tempo de preparo respeitado</h4>
+          <p>Sem atalhos: cada etapa leva o tempo que precisa levar.</p>
+        </div>
+        <div class="signature-divider"></div>
+        <div class="signature-item">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M24 8c8 4 14 4 14 4v14c0 10-8 14-14 16-6-2-14-6-14-16V12s6 0 14-4Z"/></svg>
+          <h4>Consistência garantida</h4>
+          <p>O mesmo cuidado do primeiro ao centésimo pedido.</p>
+        </div>
+        <div class="signature-divider"></div>
+        <div class="signature-item">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M24 6l4 10 11 1-8 8 2 11-9-6-9 6 2-11-8-8 11-1 4-10Z"/></svg>
+          <h4>Acabamento sob medida</h4>
+          <p>Cada detalhe pensado para a sua ocasião, não em série.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">COMO FUNCIONA</div>
+        <h2>Do primeiro "olá" ao seu pedido pronto</h2>
+        <p>Um processo simples, acolhedor e sem complicação — pensado para que você se sinta cuidado do início ao fim.</p>
+      </div>
+
+      <div class="steps reveal">
+        <div class="step">
+          <div class="step-mark">💬</div>
+          <h3>Você chama no WhatsApp</h3>
+          <p>Um clique é suficiente para iniciar a conversa direto com a confeitaria.</p>
+        </div>
+        <div class="step">
+          <div class="step-mark">🌸</div>
+          <h3>Conversamos com você</h3>
+          <p>Entendemos a ocasião, o gosto e os detalhes que tornam seu pedido especial.</p>
+        </div>
+        <div class="step">
+          <div class="step-mark">🍰</div>
+          <h3>Você recebe o orçamento</h3>
+          <p>Preparamos uma proposta sob medida, sem pressa e sem letras miúdas.</p>
+        </div>
+        <div class="step">
+          <div class="step-mark">🤍</div>
+          <h3>Seu pedido é finalizado</h3>
+          <p>Confirmamos os detalhes e cuidamos de tudo até a entrega impecável.</p>
+        </div>
+      </div>
+
+      <div class="cta-strip reveal">
+        <a href="https://wa.me/5531999570188?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20enviar%20o%20card%C3%A1pio%20e%20as%20op%C3%A7%C3%B5es%20dispon%C3%ADveis%3F"
+           class="btn-primary" target="_blank" rel="noopener">
+           💬 Quero fazer meu pedido
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos" style="background:var(--white-warm);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">DEPOIMENTOS</div>
+        <h2>Quem já provou, confirma</h2>
+      </div>
+
+      <div class="testi-grid reveal">
+        <div class="testi-card">
+          <span class="testi-quote">"</span>
+          <p class="text">O bolo do aniversário da minha filha ficou lindo e ainda mais gostoso do que parecia. O atendimento pelo WhatsApp foi super atencioso do início ao fim.</p>
+          <div class="testi-foot">
+            <div class="testi-avatar">C</div>
+            <div><div class="testi-name">Camila R.</div><div class="testi-role">Lagoa Santa, MG</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <span class="testi-quote">"</span>
+          <p class="text">Pedi um bolo personalizado para o meu casamento e recebi exatamente o que tinha imaginado. Cuidado com cada detalhe, do sabor à decoração.</p>
+          <div class="testi-foot">
+            <div class="testi-avatar">M</div>
+            <div><div class="testi-name">Mariana F.</div><div class="testi-role">Lagoa Santa, MG</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <span class="testi-quote">"</span>
+          <p class="text">Já pedi mais de uma vez e o padrão de qualidade se mantém sempre alto. É a confeitaria que eu indico de olhos fechados.</p>
+          <div class="testi-foot">
+            <div class="testi-avatar">A</div>
+            <div><div class="testi-name">Ana Paula S.</div><div class="testi-role">Vespasiano, MG</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-strip reveal">
+        <a href="https://wa.me/5531999570188?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20enviar%20o%20card%C3%A1pio%20e%20as%20op%C3%A7%C3%B5es%20dispon%C3%ADveis%3F"
+           class="btn-ghost" target="_blank" rel="noopener">
+           🎂 Conversar agora pelo WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">DÚVIDAS FREQUENTES</div>
+        <h2>Perguntas frequentes</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q">Como faço meu pedido? <span class="faq-plus"></span></button>
+          <div class="faq-a"><p>É simples: clique em qualquer botão do WhatsApp nesta página e converse diretamente com a nossa equipe. Vamos entender o que você precisa e te guiar até o orçamento.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Qual o prazo de encomenda? <span class="faq-plus"></span></button>
+          <div class="faq-a"><p>O prazo varia conforme o tipo de produto e a complexidade da decoração. Ao conversar pelo WhatsApp, te informamos a disponibilidade mais adequada para a sua data.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Vocês fazem bolos personalizados? <span class="faq-plus"></span></button>
+          <div class="faq-a"><p>Sim. Cada bolo pode ser pensado especialmente para a sua ocasião, respeitando tema, sabor e o estilo que você deseja.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Como funciona o pagamento? <span class="faq-plus"></span></button>
+          <div class="faq-a"><p>As condições de pagamento são combinadas diretamente com você durante o atendimento pelo WhatsApp, de forma clara e sem burocracia.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Onde vocês atendem? <span class="faq-plus"></span></button>
+          <div class="faq-a"><p>Estamos localizados em Lagoa Santa, MG, e atendemos a região com todo o cuidado de sempre. Fale conosco para confirmar disponibilidade para o seu endereço.</p></div>
+        </div>
+      </div>
+
+      <div class="cta-strip reveal">
+        <a href="https://wa.me/5531999570188?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20enviar%20o%20card%C3%A1pio%20e%20as%20op%C3%A7%C3%B5es%20dispon%C3%ADveis%3F"
+           class="btn-ghost" target="_blank" rel="noopener">
+           💛 Quero um atendimento personalizado
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final-cta">
+    <div class="wrap final-inner reveal">
+      <div class="eyebrow">GOTAS & LÍRIOS</div>
+      <h2>Cada doce carrega um pouco do nosso cuidado.</h2>
+      <p>Se você busca um doce que seja lembrado — não só pelo sabor, mas pelo capricho — estamos aqui para conversar sobre o seu momento especial.</p>
+      <a href="https://wa.me/5531999570188?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20enviar%20o%20card%C3%A1pio%20e%20as%20op%C3%A7%C3%B5es%20dispon%C3%ADveis%3F"
+         class="btn-primary" target="_blank" rel="noopener">
+         💛 Quero um atendimento personalizado
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">GOTAS <em>&</em> LÍRIOS</div>
+        <p>Confeitaria artesanal em Lagoa Santa, MG. Doces feitos com técnica, tempo e carinho.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Contato</h4>
+          <a href="https://wa.me/5531999570188" target="_blank" rel="noopener">+55 (31) 99957-0188</a>
+          <a href="https://instagram.com/gotaselirios" target="_blank" rel="noopener">@gotaselirios</a>
+        </div>
+        <div class="foot-col">
+          <h4>Localização</h4>
+          <span>Lagoa Santa – MG</span>
+          <span>Atendimento sob agenda</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Gotas & Lírios Confeitaria. Todos os direitos reservados.</span>
+      <span>Feito com carinho, gota a gota.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5531999570188?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20enviar%20o%20card%C3%A1pio%20e%20as%20op%C3%A7%C3%B5es%20dispon%C3%ADveis%3F"
+   class="float-wa" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm5.82 14.24c-.25.7-1.24 1.29-2.03 1.46-.54.11-1.24.2-3.6-.77-3.02-1.25-4.96-4.3-5.11-4.5-.15-.2-1.22-1.63-1.22-3.11 0-1.48.77-2.2 1.05-2.5.28-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.68.53.25.6.85 2.08.92 2.23.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.32 2.38 1.47.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.68-.15.28.1 1.77.84 2.08 1 .3.15.5.22.58.35.08.13.08.75-.17 1.45z"/></svg>
+</a>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+
+  // faq accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(other => {
+        if(other !== item){
+          other.classList.remove('open');
+          other.querySelector('.faq-a').style.maxHeight = null;
+        }
+      });
+      if(isOpen){
+        item.classList.remove('open');
+        a.style.maxHeight = null;
+      } else {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
